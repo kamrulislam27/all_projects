@@ -1,0 +1,28 @@
+{
+  "name": "grocery-tracker-worker",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "node node_modules/wrangler/bin/wrangler.js dev",
+    "deploy": "node node_modules/wrangler/bin/wrangler.js deploy",
+    "db:create": "node node_modules/wrangler/bin/wrangler.js d1 create grocery-tracker-db",
+    "db:migrate:local": "node node_modules/wrangler/bin/wrangler.js d1 migrations apply grocery-tracker-db --local",
+    "db:migrate:remote": "node node_modules/wrangler/bin/wrangler.js d1 migrations apply grocery-tracker-db --remote",
+    "db:query:local": "node node_modules/wrangler/bin/wrangler.js d1 execute grocery-tracker-db --local --command",
+    "typecheck": "node node_modules/typescript/bin/tsc --noEmit",
+    "test": "node node_modules/vitest/vitest.mjs run",
+    "cf-typegen": "node node_modules/wrangler/bin/wrangler.js types"
+  },
+  "dependencies": {
+    "hono": "^4.0.0"
+  },
+  "devDependencies": {
+    "@cloudflare/workers-types": "^5.0.0",
+    "@types/node": "^22.0.0",
+    "sql.js": "^1.15.2",
+    "typescript": "~5.9.2",
+    "vitest": "^3.2.4",
+    "wrangler": "^4.0.0"
+  }
+}

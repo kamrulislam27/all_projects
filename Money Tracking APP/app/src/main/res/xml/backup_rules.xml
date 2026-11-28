@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<full-backup-content>
+    <!-- Exclude Room database from auto-backup so we don't restore stale data on a new device. -->
+    <exclude domain="database" path="money_tracker.db" />
+</full-backup-content>

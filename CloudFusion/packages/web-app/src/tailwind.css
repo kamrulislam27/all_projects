@@ -1,0 +1,43 @@
+﻿@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --background: #0B0D14;
+  --surface: #111521;
+  --surface-elevated: #171C2B;
+  --surface-hover: #1D2435;
+  --primary: #635BFF;
+  --secondary: #3B82F6;
+  --text-primary: #F8FAFC;
+  --text-secondary: #94A3B8;
+  --text-muted: #64748B;
+  --border: #252C3D;
+}
+
+body {
+  background-color: var(--background);
+  color: var(--text-primary);
+  font-family: system-ui, -apple-system, sans-serif;
+  margin: 0;
+  padding: 0;
+}
+
+.nav-item {
+  transition: all 0.2s ease;
+}
+
+.nav-item.active {
+  background-color: rgba(99, 91, 255, 0.2);
+  border-color: rgba(99, 91, 255, 0.3) !important;
+  color: #F8FAFC !important;
+  font-weight: 600;
+}
+
+.nav-item:hover {
+  background-color: #1D2435;
+}
+
+.nav-item.active:hover {
+  background-color: rgba(99, 91, 255, 0.25);
+}

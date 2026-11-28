@@ -1,0 +1,507 @@
+'\" t
+.\"     Title: REPACK
+.\"    Author: The PostgreSQL Global Development Group
+.\" Generator: DocBook XSL Stylesheets vsnapshot <http://docbook.sf.net/>
+.\"      Date: 2026
+.\"    Manual: PostgreSQL 19.0 Documentation
+.\"    Source: PostgreSQL 19.0
+.\"  Language: English
+.\"
+.TH "REPACK" "7" "2026" "PostgreSQL 19.0" "PostgreSQL 19.0 Documentation"
+.\" -----------------------------------------------------------------
+.\" * Define some portability stuff
+.\" -----------------------------------------------------------------
+.\" ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+.\" http://bugs.debian.org/507673
+.\" http://lists.gnu.org/archive/html/groff/2009-02/msg00013.html
+.\" ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+.ie \n(.g .ds Aq \(aq
+.el       .ds Aq '
+.\" -----------------------------------------------------------------
+.\" * set default formatting
+.\" -----------------------------------------------------------------
+.\" disable hyphenation
+.nh
+.\" disable justification (adjust text to left margin only)
+.ad l
+.\" -----------------------------------------------------------------
+.\" * MAIN CONTENT STARTS HERE *
+.\" -----------------------------------------------------------------
+.SH "NAME"
+REPACK \- rewrite a table to reclaim disk space
+.SH "SYNOPSIS"
+.sp
+.nf
+REPACK [ ( \fIoption\fR [, \&.\&.\&.] ) ] [ \fItable_and_columns\fR [ USING INDEX [ \fIindex_name\fR ] ] ]
+REPACK [ ( \fIoption\fR [, \&.\&.\&.] ) ] USING INDEX
+
+where \fIoption\fR can be one of:
+
+    VERBOSE [ \fIboolean\fR ]
+    ANALYZE [ \fIboolean\fR ]
+    CONCURRENTLY [ \fIboolean\fR ]
+
+and \fItable_and_columns\fR is:
+
+    \fItable_name\fR [ ( \fIcolumn_name\fR [, \&.\&.\&.] ) ]
+.fi
+.SH "DESCRIPTION"
+.PP
+\fBREPACK\fR
+reclaims storage occupied by dead tuples\&. Unlike
+\fBVACUUM\fR, it does so by rewriting the entire contents of the table specified by
+\fItable_name\fR
+into a new disk file with no extra space (except for the space guaranteed by the
+fillfactor
+storage parameter), allowing unused space to be returned to the operating system\&.
+.PP
+Without a
+\fItable_name\fR,
+\fBREPACK\fR
+processes every table and materialized view in the current database that the current user has the
+MAINTAIN
+privilege on\&. This form of
+\fBREPACK\fR
+cannot be executed inside a transaction block\&. Also, this form is not allowed if the
+CONCURRENTLY
+option is used\&.
+.PP
+If a
+USING INDEX
+clause is specified, the rows are physically reordered based on information from an index\&. Please see
+Notes on Clustering
+below\&.
+.PP
+When a table is being repacked, an
+ACCESS EXCLUSIVE
+lock is acquired on it, unless the
+CONCURRENTLY
+option is given\&. See
+Notes on Concurrent Operation
+for a discussion on the effects of this option\&.
+.SH "PARAMETERS"
+.PP
+\fItable_name\fR
+.RS 4
+The name (possibly schema\-qualified) of a table\&.
+.RE
+.PP
+\fIcolumn_name\fR
+.RS 4
+The name of a specific column to analyze\&. Defaults to all columns\&. If a column list is specific,
+ANALYZE
+must also be specified\&.
+.RE
+.PP
+\fIindex_name\fR
+.RS 4
+The name of an index\&.
+.RE
+.PP
+CONCURRENTLY
+.RS 4
+Allow other transactions to use the table while it is being repacked\&. See
+Notes on Concurrent Operation
+for more details\&.
+.RE
+.PP
+VERBOSE
+.RS 4
+Prints a progress report as each table is repacked at
+INFO
+level\&.
+.RE
+.PP
+ANALYZE
+.br
+ANALYSE
+.RS 4
+Applies
+\fBANALYZE\fR(7)
+on the table after repacking\&. This is currently only supported when a single (non\-partitioned) table is specified\&. This option cannot be used inside a transaction block, or from a function, procedure, or
+\fBDO\fR
+block\&.
+.RE
+.PP
+\fIboolean\fR
+.RS 4
+Specifies whether the selected option should be turned on or off\&. You can write
+TRUE,
+ON, or
+1
+to enable the option, and
+FALSE,
+OFF, or
+0
+to disable it\&. The
+\fIboolean\fR
+value can also be omitted, in which case
+TRUE
+is assumed\&.
+.RE
+.SH "NOTES"
+.PP
+To repack a table, one must have the
+MAINTAIN
+privilege on the table\&.
+.PP
+\fBREPACK\fR
+is primarily meant to remove bloat and, with
+USING INDEX, to cluster the table, in order to improve performance\&. Although it also advances the table\*(Aqs
+relfrozenxid
+and
+relminmxid, it is not a good way to prevent transaction ID or multixact ID wraparound: it rewrites the whole table and all of its indexes, so it takes much longer than
+\fBVACUUM\fR, and it can fail after most of the work is done, especially with
+CONCURRENTLY
+on a busy table\&.
+\fBVACUUM\fR
+is recommended for that instead (see
+Section\ \&24.1.5)\&. When a table gets close to wraparound,
+\fBVACUUM\fR
+skips index vacuuming on its own (see
+vacuum_failsafe_age), and its
+INDEX_CLEANUP OFF
+option can do the same earlier\&.
+.PP
+\fBREPACK\fR
+refuses to process a table on which an invalid index exists\&. Such indexes must be dropped or reindexed by the user ahead of time\&.
+.PP
+While
+\fBREPACK\fR
+is running, the
+search_path
+is temporarily changed to
+pg_catalog, pg_temp\&.
+.PP
+Each backend running
+\fBREPACK\fR
+will report its progress in the
+pg_stat_progress_repack
+view\&. See
+Section\ \&27.4.5
+for details\&.
+.PP
+Repacking a partitioned table repacks each of its partitions\&. If an index is specified, each partition is repacked using the partition of that index\&.
+\fBREPACK\fR
+on a partitioned table cannot be executed inside a transaction block\&.
+.SS "Notes on Clustering"
+.PP
+If the
+USING INDEX
+clause is specified, the rows in the table are physically rearranged according to the ordering implied by the specified index; this is known as
+clustering\&. This can have performance implications: in cases where you are accessing single rows randomly within a table, the actual order of the data in the table is unimportant\&. However, if you tend to access some data more than others, and there is an index that groups them together, you will benefit from using clustering\&. If you are requesting a range of indexed values from a table, or a single indexed value that has multiple matching rows, clustering will help because once the index identifies the table page for the first row that matches, all other rows that match are probably already on the same table page, and so you save disk accesses and speed up the query\&.
+.PP
+For B\-Tree indexes, the ordering used by clustering is the index\*(Aqs linear sort order\&. Other clusterable index access methods may use a different ordering strategy, one which may not necessarily correspond to any SQL sort order\&. If an index name is specified in the command, that index is used and is recorded as the table\*(Aqs clustering index\&. (This also applies to an index given to the
+\fBCLUSTER\fR
+command\&.) If no index name is specified, then the index that has been configured as the clustering one is used; if none has been configured, an error is thrown\&. An index can be set manually using
+\fBALTER TABLE \&.\&.\&. CLUSTER ON\fR, and reset with
+\fBALTER TABLE \&.\&.\&. SET WITHOUT CLUSTER\fR\&.
+.PP
+Clustering is a one\-time operation: when the table is subsequently updated, the changes are not clustered\&. That is, no attempt is made to store new or updated rows according to the clustering order\&. (If one wishes, one can periodically recluster by issuing the command again\&. Also, setting the table\*(Aqs
+fillfactor
+storage parameter to less than 100% can aid in preserving cluster ordering during updates, since updated rows are kept on the same page if enough space is available there\&.)
+.PP
+When clustering on a B\-Tree index,
+\fBREPACK\fR
+can rewrite the table using either an index scan on the specified index, or a sequential scan followed by sorting\&. It will attempt to choose the method that will be faster, based on planner cost parameters and available statistical information\&. When clustering on an index of an access method other than B\-Tree,
+\fBREPACK\fR
+always uses an index scan\&.
+.PP
+Because the planner records statistics about the ordering of tables, it is advisable to specify the
+ANALYZE
+option, or to run
+\fBANALYZE\fR
+on the newly repacked table\&. Otherwise, the planner might make poor choices of query plans\&.
+.PP
+If no table name is specified in
+\fBREPACK USING INDEX\fR, all tables which have a clustering index defined and which the calling user has privileges for are processed\&.
+.SS "Notes on Resources"
+.PP
+\fBREPACK\fR
+creates a temporary copy of the table and all of its indexes, so you need free disk space at least equal to the sum of the table size and the index sizes\&.
+.PP
+If the
+USING INDEX
+clause is given and the planner chooses a sequential scan and sort to implement it, a temporary sort file of up to the size of the table is needed in addition to the above\&. This method is usually faster than an index scan, but if the disk space requirement is intolerable, you can disable this choice by temporarily setting
+enable_sort
+to
+off; or omitting
+USING INDEX
+if the table doesn\*(Aqt need to be reordered\&.
+.PP
+For the purposes of transaction ID wraparound (see
+Section\ \&24.1.5),
+\fBREPACK\fR
+is considered a single long\-running transaction, which prevents
+\fBVACUUM\fR
+from cleaning up dead rows from other tables\&. It is advisable to monitor
+pg_stat_activity\&.backend_xid
+for the process running
+\fBREPACK\fR
+when repacking very large tables, to avoid causing excessive bloat in other tables\&.
+.PP
+It is advisable to set
+maintenance_work_mem
+to a reasonably large value (but not more than the amount of RAM you can dedicate to the
+\fBREPACK\fR
+operation) before repacking\&.
+.SS "Notes on Concurrent Operation"
+.if n \{\
+.sp
+.\}
+.RS 4
+.it 1 an-trap
+.nr an-no-space-flag 1
+.nr an-break-flag 1
+.br
+.ps +1
+\fBWarning\fR
+.ps -1
+.br
+.PP
+\fBREPACK\fR
+with the
+CONCURRENTLY
+option is not MVCC\-safe\&. After the repacking transaction commits, the table will appear empty to concurrent transactions, if they are using a snapshot taken before repacking started\&. See
+Section\ \&13.6
+for more details\&.
+.sp .5v
+.RE
+.PP
+\fBREPACK\fR
+copies the contents of the table (ignoring dead tuples) into a new file, sorted by the specified index, and also creates a new file for each index\&. It then swaps the old and new files for the table and all the indexes, and deletes the old files\&. Without the
+CONCURRENTLY
+option, an
+ACCESS EXCLUSIVE
+lock is acquired at the beginning and remains held throughout the operation to make sure that the old files do not change during the processing; otherwise, any concurrent changes would get lost due to the swap\&.
+.PP
+By contrast, when the
+CONCURRENTLY
+option is specified, the bulk of the operation is run with
+SHARE UPDATE EXCLUSIVE
+lock, and the
+ACCESS EXCLUSIVE
+lock is only acquired during the final phase to swap the table and index files\&. The data changes that took place during the creation of the new table and index files are captured using logical decoding (see
+Chapter\ \&47) and applied before the
+ACCESS EXCLUSIVE
+lock is requested\&. Once that lock is obtained, a final pass over any remaining captured concurrent data changes is done and the files are swapped\&. Thus the lock is typically held for a short time, depending on the amount of changes accumulated while the lock was being waited for\&.
+.PP
+Processing of these concurrent changes requires a fixed small amount of memory for each tuple concurrently updated or deleted, not limited by
+maintenance_work_mem; if more than about 104 million rows are concurrently updated or deleted during the execution of
+\fBREPACK\fR, the command fails\&. In addition, the complete tuple data for all concurrent changes (except for TOAST columns that are not modified by
+\fBUPDATE\fR) are stored on disk separately\&.
+.PP
+\fBREPACK (CONCURRENTLY)\fR
+might fail to complete if DDL commands are executed on the table by other transactions during the repacking\&.
+.PP
+\fBREPACK (CONCURRENTLY) USING INDEX\fR
+does not try to order the rows inserted into the table after the repacking started\&.
+.PP
+The
+CONCURRENTLY
+option cannot be used in the following cases:
+.sp
+.RS 4
+.ie n \{\
+\h'-04'\(bu\h'+03'\c
+.\}
+.el \{\
+.sp -1
+.IP \(bu 2.3
+.\}
+The relation is not a table (e\&.g\&., it is a materialized view)\&.
+.RE
+.sp
+.RS 4
+.ie n \{\
+\h'-04'\(bu\h'+03'\c
+.\}
+.el \{\
+.sp -1
+.IP \(bu 2.3
+.\}
+The table is
+UNLOGGED\&.
+.RE
+.sp
+.RS 4
+.ie n \{\
+\h'-04'\(bu\h'+03'\c
+.\}
+.el \{\
+.sp -1
+.IP \(bu 2.3
+.\}
+The table is partitioned\&.
+.RE
+.sp
+.RS 4
+.ie n \{\
+\h'-04'\(bu\h'+03'\c
+.\}
+.el \{\
+.sp -1
+.IP \(bu 2.3
+.\}
+The table lacks a primary key and index\-based replica identity\&.
+.RE
+.sp
+.RS 4
+.ie n \{\
+\h'-04'\(bu\h'+03'\c
+.\}
+.el \{\
+.sp -1
+.IP \(bu 2.3
+.\}
+The table is a system catalog or a
+TOAST
+table\&.
+.RE
+.sp
+.RS 4
+.ie n \{\
+\h'-04'\(bu\h'+03'\c
+.\}
+.el \{\
+.sp -1
+.IP \(bu 2.3
+.\}
+The table\*(Aqs access method is not
+heap\&.
+.RE
+.sp
+.RS 4
+.ie n \{\
+\h'-04'\(bu\h'+03'\c
+.\}
+.el \{\
+.sp -1
+.IP \(bu 2.3
+.\}
+The table is declared as a catalog table using the
+user_catalog_table
+storage parameter\&.
+.RE
+.sp
+.RS 4
+.ie n \{\
+\h'-04'\(bu\h'+03'\c
+.\}
+.el \{\
+.sp -1
+.IP \(bu 2.3
+.\}
+\fBREPACK\fR
+is executed inside a transaction block\&.
+.RE
+.sp
+.RS 4
+.ie n \{\
+\h'-04'\(bu\h'+03'\c
+.\}
+.el \{\
+.sp -1
+.IP \(bu 2.3
+.\}
+The
+\fImax_repack_replication_slots\fR
+configuration parameter does not allow for the creation of an additional replication slot\&.
+.RE
+.sp
+.SH "EXAMPLES"
+.PP
+Repack the table
+employees:
+.sp
+.if n \{\
+.RS 4
+.\}
+.nf
+REPACK employees;
+.fi
+.if n \{\
+.RE
+.\}
+.PP
+Repack the table
+employees
+on the basis of its index
+employees_ind
+(since an index is specified, this is effectively clustering):
+.sp
+.if n \{\
+.RS 4
+.\}
+.nf
+REPACK employees USING INDEX employees_ind;
+.fi
+.if n \{\
+.RE
+.\}
+.PP
+Repack the
+employees
+table following the same index as was used before, in concurrent mode:
+.sp
+.if n \{\
+.RS 4
+.\}
+.nf
+REPACK (CONCURRENTLY) employees USING INDEX;
+.fi
+.if n \{\
+.RE
+.\}
+.PP
+Repack the table
+cases
+on physical ordering, running an
+\fBANALYZE\fR
+on the given columns once repacking is done, showing informational messages:
+.sp
+.if n \{\
+.RS 4
+.\}
+.nf
+REPACK (ANALYZE, VERBOSE) cases (district, case_nr);
+.fi
+.if n \{\
+.RE
+.\}
+.PP
+Repack all tables in the database on which you have the
+MAINTAIN
+privilege:
+.sp
+.if n \{\
+.RS 4
+.\}
+.nf
+REPACK;
+.fi
+.if n \{\
+.RE
+.\}
+.PP
+Repack all tables for which a clustering index has previously been configured on which you have the
+MAINTAIN
+privilege, showing informational messages:
+.sp
+.if n \{\
+.RS 4
+.\}
+.nf
+REPACK (VERBOSE) USING INDEX;
+.fi
+.if n \{\
+.RE
+.\}
+.sp
+.SH "COMPATIBILITY"
+.PP
+There is no
+\fBREPACK\fR
+statement in the SQL standard\&.
+.SH "SEE ALSO"
+Section\ \&27.4.5

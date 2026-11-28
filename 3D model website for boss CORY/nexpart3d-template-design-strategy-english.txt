@@ -1,0 +1,130 @@
+Nexpart3D Template Customization & Design
+Strategy
+
+Use case: You have purchased a ready-made website template and need to transform it into the official Nexpart3D brand website.
+Competitor reference: Vexma Technologies  — a benchmark digital manufacturing  ecosystem.
+
+1. Brand Visual Customization (First Step in Template Conversion)
+
+1.1 Color Scheme
+
+Purchased templates usually come with a default palette. Use the following replacement map to make the template feel like
+Nexpart3D:
+
+UseTypical Template DefaultReplace WithColorMain background /
+navigationWhite / light grayDeep navy blue#0d1b2aSecondary backgroundLight grayMedium-deep blue#1b2d45CTA buttonBlue / greenIndustrial orange#e67e22CTA hover—Deep orange#d35400Body textDark grayBlue-gray#2c3e50Light-section background—Cool gray#f5f7faCard border—Light gray line#e0e6edAccent (tags / icons)—Industrial orange#e67e22
+Conversion notes: If the template uses a light theme, retain a dark Hero background and alternate the remaining sections with light #f5f7fa. Use orange only in small elements—buttons, labels, icons, and hover underlines—not large fills. Replace any
+blue-purple gradients with deep navy plus orange accents.
+
+1.2 Typography
+
+English: retain the template font or use Inter (free on Google Fonts; also used by Vexma).
+Chinese: pair with Noto Sans SC or the system default (PingFang / Microsoft YaHei). Use 700–800 weight for headings and 400–500 for body text; keep it restrained.
+1.3 Logo Conversion
+
+The template logo position is usually at the upper-left. Replace it with: Nexpart 3D (Nexpart in dark color; 3D in orange). Recommended style: a simple industrial wordmark with no icon. Add a small line to the right or below: Advanced Metal Additive Manufacturing.
+2. Page Architecture Conversion
+
+2.1 Common Template Sections     Nexpart3D Mapping
+
+Default Template SectionConvert ToCore ContentHero BannerBrand proposition + instant-quote
+CTAAdvanced Metal 3D Printing + Get Quote / Explore ServicesAbout Us20 years of experience + certification wall20+ Years Engineering Expertise + ISO
+9001 / IATF 16949 badgesServices (3 columns)Three core capabilitiesSLM/DMLS metal printing; DFAM
+engineering; finishing & machiningWhy Choose UsSix industry applicationsAerospace / Medical / Tooling / Automotive
+/ Energy / RoboticsPortfolio / GalleryCases with material tagsInconel 718 / Ti6Al4V / MS1 labels on each imageTestimonialsThree international customer reviewsReal or sample reviews: US / Germany / IndiaTeam / StaffRemove or change to valuesPrecision / Innovation / PartnershipBlog / NewsTemporarily remove or use as materials guideLink to a standalone Materials pageContact FormContact form + WhatsAppForm + email + phone + WhatsApp linkFooterFour-column footerBrand intro + services + quick links +
+contact details
+2.2 Pages / Blocks That Must Be Added
+
+Most marketing templates lack the following B2B industrial functions, which should be added:
+
+New ContentPriorityDescriptionInstant Quote page?????File upload, material dropdown, quantity, required lead time, and notes. This is Vexma’s key differentiation and a strong enquiry-conversion tool.Material comparison table????Compare Inconel 718, Ti6Al4V, MS1, 316L, 17-4PH, AlSi10Mg, and CoCr by temperature, strength, application, and price.Certification badge strip????Display ISO 9001 / IATF 16949 at the page top or directly below the Hero.English / Chinese switch????Language switcher in the upper-right corner.WhatsApp floating button???Online-consultation button in the lower-right corner.
+3. Content Strategy: What to Write
+
+3.1 Hero Banner (Above the Fold)
+
+Badge: ISO 9001 & IATF 16949 Certified
+Headline: Advanced Metal 3D Printing & Additive Manufacturing
+Chinese headline: Premium Metal 3D Printing & Additive Manufacturing  Solutions
+Subtitle: From rapid prototyping to production-grade parts. Specializing in SLM/DMLS with Inconel, Titanium, Stainless Steel, and
+Maraging Steel.
+Two CTAs: [ Get Instant Quote ] (solid orange)   [ Explore Services ] (white outline)
+3. Content Strategy (continued)
+
+3.2 Trust-by-Numbers Strip
+
+20+
+Years Experience
+
+3500+
+Projects Completed
+
+150K+
+Parts Printed
+
+800+
+Happy Clients
+
+
+3.3 Three Capability Cards
+
+Metal 3D PrintingDFAM EngineeringPost-ProcessingHigh-precision SLM/DMLS Inconel / titanium alloys Density >99.5%Topology optimization + lattices Generative design for weight reduction Up to 65% lighterCNC + heat treatment Polishing + CMM inspection Ready-to-use delivered parts
+3.4 Collaboration Process (Four Steps)
+
+
+[01]
+[02]
+[03]
+[04]Upload EnquiryManufacturingQuality InspectionGlobal DeliveryQuote within 24hReal-time progressMaterial certificationFull traceability
+3.5 Industry Applications (Six-Grid)
+
+Each tile includes an icon, industry name, one-sentence  value proposition, and standard material label:
+
+IndustryKey Value PropositionMaterialsAerospaceLightweight brackets / turbine components; AS9100Inconel 718, Ti6Al4VMedicalCustomized implants / dental frameworksTi6Al4V ELI, CoCrToolingConformal cooling; cycle time reduced 30–50%Maraging Steel MS1AutomotiveHigh-performance components / rapid prototypesInconel 718, Ti6Al4VEnergyCorrosion-resistant downhole tools / valvesInconel 718, 316LRoboticsLightweight structures / integrated latticesAlSi10Mg, Ti6Al4V
+3.6 Site-wide Bottom CTA
+
+Ready to Move Your Project Forward?
+Upload your design and get pricing instantly. No delays. No commitments.
+[ Get Instant Quote ]
+
+4. Differentiation Strategy: How to Outperform Vexma
+
+Vexma performs well in trust and platform experience, but is less strong in material depth and regional relevance. Nexpart3D can do better in the following areas:
+4.1 Make Materials the Content
+
+Add a material tag—Inconel  718, Ti6Al4V, or MS1—to the upper-right corner of every case image, so buyers can identify the material at once. Build the Materials page as a decision tree rather than a plain table: need 700°C resistance?      Inconel 718; need weight reduction?      Ti6Al4V. Pair every material with a close-up photograph of a typical component.
+4.2 Personal Brand for the Second Brother
+
+Vexma does not emphasize people; this is Nexpart3D’s opening. Add the Second Brother’s story—20 years of international trade and technical research—to  the About page. Add a “Message from the Founder” module to create human trust. Direct traffic between the Alibaba store and the website: link to Alibaba from the website and to the website from Alibaba listings.
+4.3 Regional Targeting
+
+Show target-market  coverage on the Contact or About page: United States (aerospace + medical); Germany (precision tooling);
+Japan (semiconductor thermal management);  Mexico (nearshore tooling demand).
+
+4.4 Instant Quote Does Not Mean Real-Time Pricing
+
+A template cannot provide a genuine automatic quotation system, but it can send an automatic confirmation after form submission, promise an engineer response within 24 hours, and show typical quote and delivery timelines.
+
+5. Implementation Roadmap (Priority Order)
+
+Phase 1 — Launch an MVP Within 48 Hours
+
+StepTaskAction?Replace template colorsGlobally replace CSS color variables?Replace logo + brand nameSearch and replace all default template branding?Rewrite Hero copyInsert the Hero content above?Adjust navigationUse the Nexpart3D page structure?Replace contact detailsEmail / phone / WhatsApp
+5. Implementation Roadmap (continued)
+
+Phase 2 — Complete Content Within One Week
+
+StepTaskAction?Capability-card copyAdd the three core capabilities + six industry applications?Materials tableStandalone page or section comparing seven metals?Case imageryReplace template placeholders with real component photographs?Certification badgesAdd ISO / IATF display strip?Multilingual supportAdd English / Chinese switching
+Phase 3 — Improve Conversion Within Two Weeks
+
+StepTaskAction?Quotation formFile upload + material selection + quantity + lead time?WhatsApp integrationFloating button + redirect after form submission?Google AnalyticsInstall tracking code?Basic SEOTitle / Description / H1 tags / Alt text
+6. Key Reminders
+
+1. Upload the template first. I can then provide a targeted conversion plan. Template structures differ, and a general strategy cannot cover exact code-level changes.
+2. Do not copy Vexma. Your core differentiation  is 20 years of engineering experience, material specialization,  and founder branding—advantages Vexma does not have.
+3. Images are more powerful than text. Metal 3D printing has strong visual impact. Launch with at least 8–10 high-quality close-up images of real components.
+4. Check mobile first. After purchasing the template, test mobile layout first; it is the main device used by Alibaba buyers.
+
+Once the template file is received, I can provide precise conversion steps for its specific section structure, CSS class names, and
+JavaScript logic.
+
+

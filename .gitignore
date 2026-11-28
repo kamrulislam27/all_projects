@@ -1,0 +1,162 @@
+
+# ==========================================
+# ALL PROJECTS - GLOBAL GITIGNORE
+# ==========================================
+
+# ---------- Node.js / JavaScript ----------
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+pnpm-debug.log*
+.npm/
+.pnpm-store/
+.npmrc.local
+
+# ---------- Frontend Build ----------
+dist/
+build/
+.next/
+.nuxt/
+.output/
+.turbo/
+.parcel-cache/
+.vite/
+coverage/
+storybook-static/
+
+# ---------- Python ----------
+__pycache__/
+*.py[cod]
+*.pyo
+.venv/
+venv/
+env/
+ENV/
+.python-version.local
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.tox/
+.nox/
+htmlcov/
+pip-wheel-metadata/
+
+# ---------- Jupyter Notebook ----------
+.ipynb_checkpoints/
+
+# ---------- Rust ----------
+target/
+
+# ---------- Java / Kotlin / Gradle ----------
+.gradle/
+**/build/
+*.class
+*.jar
+*.war
+*.ear
+
+# ---------- .NET / C# ----------
+bin/
+obj/
+.vs/
+*.user
+*.suo
+
+# ---------- Go ----------
+vendor/
+
+# ---------- PHP / Composer ----------
+vendor/
+.phpunit.cache/
+
+# ---------- Environment & Secrets ----------
+.env
+.env.*
+!.env.example
+!.env.sample
+*.pem
+*.key
+*.p12
+*.pfx
+secrets/
+credentials/
+service-account*.json
+
+# ---------- Logs ----------
+*.log
+logs/
+log/
+
+# ---------- Temporary Files ----------
+*.tmp
+*.temp
+*.swp
+*.swo
+*.bak
+*.old
+*.orig
+temp/
+tmp/
+
+# ---------- Cache ----------
+.cache/
+cache/
+.parcel-cache/
+.eslintcache
+.stylelintcache/
+
+# ---------- IDE / Editor ----------
+.idea/
+*.iml
+.vscode/*
+!.vscode/extensions.json
+!.vscode/settings.json
+!.vscode/launch.json
+!.vscode/tasks.json
+
+# ---------- Operating System ----------
+.DS_Store
+Thumbs.db
+Desktop.ini
+$RECYCLE.BIN/
+
+# ---------- Local Databases / Backups ----------
+*.sqlite-wal
+*.sqlite-shm
+*.db-wal
+*.db-shm
+*.backup
+*.bak
+
+# ---------- Python / ML Model Weights ----------
+*.gguf
+*.safetensors
+*.onnx
+*.pt
+*.pth
+*.ckpt
+*.h5
+*.pkl
+*.joblib
+
+# ---------- Large Archives ----------
+*.7z
+*.rar
+*.zip
+*.tar
+*.gz
+
+# ---------- Cloud / Deployment ----------
+.vercel/
+.netlify/
+.wrangler/
+.firebase/
+.serverless/
+
+# ---------- Local Runtime Data ----------
+runtime/
+sessions/
+downloads/
+staging/
+```
+

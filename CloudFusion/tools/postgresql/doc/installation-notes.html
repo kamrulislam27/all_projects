@@ -1,0 +1,88 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01//EN" "http://www.w3.org/TR/html4/strict.dtd">
+<html>
+<head>
+  <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+  <meta http-equiv="Content-Style-Type" content="text/css">
+  <title>Welcome</title>
+</head>
+<body>
+
+<center>
+<h1>PostgreSQL 19</h1></p>
+<h2>Installation Notes</h2>
+</center>
+
+<p>Welcome to the PostgreSQL 19 Installation Wizard.</p>
+
+<h3>Legal Bits</h3>
+
+<p>First the boring legal stuff. The software bundled together in this package is released under a number of different Open Source licences. By using any component of this installation package, you agree to abide by the terms and conditions of it’s licence.</p>
+
+<p>The PostgreSQL Server and the installer itself are released under the PostgreSQL License.</p>
+
+<p>pgAdmin 4 is no longer bundled with the PostgreSQL installer. Post installation, the installer offers to download and install the latest version directly from the official pgAdmin download server</p>
+
+<p>This product includes software developed by the OpenSSL Project for use in the OpenSSL Toolkit. (http://www.openssl.org/)</p>
+
+<h3>Supported Operating Systems</h3>
+
+<p>The macOS build is provided as a universal binary supporting both ARM64 and x86_64 architectures on macOS 14.x and above. While it is actively tested on ARM64, it is fully expected to work on Intel-based systems as well. The Windows builds of this installer have been tested on Windows Server 2025 (and Windows 11). Please let us know if the installer does not operate as expected on your operating system and, where possible, we will try to add support.</p>
+
+<h3>Procedural Languages</h3>
+
+<p>The procedural languages pl/Perl, pl/Python and pl/Tcl are included in this distribution of PostgreSQL. On Windows, the server has been built using the community upstream distributions of those language interpreters. To use any of the these languages from within PostgreSQL, download and install the appropriate interpreters and ensure they are included in the PATH variable under which the database server will be started. The versions used are shown below - newer minor (bugfix) releases may also work, but have not been tested:</p>
+
+<p>From PostgreSQL 19, PL/Python on Windows and macOS is built using the Python Limited API (stable ABI), so the build-time and run-time Python versions no longer need to match. PL/Python can run against any separately installed Python 3.x (3.6.8 or later) - no rebuild or exact version match is required.</p>  
+
+<ul>
+  <li>Perl 5.44.x (macOS), Perl 5.42.x (Windows) </li>
+  <li>Python 3.15.x </li>
+  <li>Tcl 9.0.x </li>
+</ul>
+
+<p> On macOS, we strongly recommend to use LanguagePack v7 installers for pl/Perl and pl/Tcl. Python can be installed from the official universal2 installer from python.org </p>
+
+<h3>pl/pgsql Debugger</h3>
+
+<p>The package includes EnterpriseDB's pl/pgsql debugger plugin which may be used by the debugger UI in pgAdmin to help with development of your database functions.
+The debugger plugin is disabled by default for performance reasons. To enable it, follow the following steps:</p>
+
+<ol>
+  <li>Edit the postgresql.conf file in the data directory and modify the shared_preload_libraries config option to look like the following, if running on Linux or Mac:<br>&nbsp;<br>
+      <code>shared_preload_libraries = '$libdir/plugin_debugger.so'</code><br>&nbsp;<br>or if you are on Windows:<br>&nbsp;<br>
+      <code>shared_preload_libraries = '$libdir/plugin_debugger.dll'</code><br>&nbsp;</li>
+  <li>Restart the PostgreSQL server.<br>&nbsp;</li>
+  <li>Run <i>CREATE EXTENSION pldbgapi;</i> in the database you wish to debug using psql or the pgAdmin query tool.
+</ol>
+
+<p>For further information, please see the pgAdmin online help, and the debugger plugin <a href="README-pldebugger.md">README file</a>. 
+
+<h3>Important Note with regards to ICU</h3>
+
+<p>The ICU version that PostgreSQL is compiled with depends on the PostgreSQL major version:</p>
+
+<ul>
+  <li>PostgreSQL 19: ICU 78.x</li>
+  <li>PostgreSQL 18: ICU 77.x</li>
+  <li>PostgreSQL 14-17: ICU 68.x (macOS)</li>
+  <li>PostgreSQL 14-17: ICU 67.x (Windows)</li>
+</ul>
+
+<p>If you use pg_upgrade for a major version upgrade and the ICU version differs between the old and the new server, any indexes that use ICU collations need to be reindexed. Refer: https://wiki.postgresql.org/wiki/Locale_data_changes and https://www.postgresql.org/docs/current/sql-altercollation.html for more details</p>
+
+<h3>Technical Support</h3>
+
+<p>Issues using the installer can be reported to installer GitHub page at <a href="https://github.com/EnterpriseDB/edb-installers/issues">https://github.com/EnterpriseDB/edb-installers/issues</a></p>  
+
+<p>For PostgreSQL support, please use the appropriate mailing list. A complete list may be found at <a href="https://www.postgresql.org/list/">https://www.postgresql.org/list/</a>.</p>
+
+<p>For pgAdmin support, please use the <a href="mailto:pgadmin-support@postgresql.org">pgadmin-support@postgresql.org</a> mailing list.</p>
+
+<h3>Security Vulnerabilities</h3>
+
+<p>Please report security issues affecting PostgreSQL core to <a href="mailto:security@postgresql.org">security@postgresql.org</a>. For security concerns specific to the EDB-packaged PostgreSQL installers, please email <a href="mailto:disclosures@enterprisedb.com">disclosures@enterprisedb.com</a> in accordance with EDB's <a href="https://www.enterprisedb.com/docs/security/vulnerability-disclosure-policy/">Public Vulnerability Disclosure Policy</a>.</p>
+
+<center><a href="http://www.enterprisedb.com"><img border="0" src="edblogo.png" alt="This software was packaged by EnterpriseDB"></a></center>
+
+</body>
+</html>

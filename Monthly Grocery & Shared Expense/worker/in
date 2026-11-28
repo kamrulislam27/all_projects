@@ -1,0 +1,13 @@
+HTTP/1.1 200 OK
+Date: Wed, 04 Nov 2026 13:40:16 GMT
+Content-Type: application/json
+Content-Length: 41
+Connection: keep-alive
+Set-Cookie: grocery_session=eyJleHAiOjE3OTQ0MDQ0MTY4ODR9.-I0-ImMZI9uDGi0BVrz9i8a4Dpq-4Q5uSHDqtpMgSPw; HttpOnly; SameSite=Lax; Path=/; Secure; Max-Age=604800
+Report-To: {"group":"cf-nel","max_age":604800,"endpoints":[{"url":"https://a.nel.cloudflare.com/report/v4?s=3poO4aE032oLYtO%2BslUzYGhBy3DF8N4Kzp69cM6EVnUdxahvqQEEbPakxCdz29rjaa6Sa7D0eCLfbhkQKPEElqQmQM95BFD8YwNE6MSwcVsUTm461jnASnwML%2FcGwop0rekUAVvs03vh9wsd8x2tR%2FchqGBKXKq7TGNL6NWlVF5P4TQ%3D"}]}
+Nel: {"report_to":"cf-nel","success_fraction":0.0,"max_age":604800}
+Server: cloudflare
+CF-RAY: a55407957b31a473-SJC
+alt-svc: h3=":443"; ma=86400
+
+{"ok":true,"data":{"authenticated":true}}

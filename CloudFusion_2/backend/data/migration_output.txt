@@ -1,0 +1,12 @@
+﻿[2m2026-11-26T15:17:29.526335Z[0m [32m INFO[0m [2mcloudfusion_backend[0m[2m:[0m Starting CloudFusion backend v0.1.0 in development mode
+[2m2026-11-26T15:17:29.526428Z[0m [32m INFO[0m [2mcloudfusion_backend[0m[2m:[0m Database URL: sqlite:F:\ALL PROJECTS\CLOUDFUSION_2\BACKEND\DATA\CLOUDFUSION.DB [3mport[0m[2m=[0m3000
+DEBUG STEP 1: Configuration loaded
+DEBUG STEP 2: Calling init_db...
+.\..\target\debug\cloudfusion-backend.exe : Error: Database(SqliteError { code: 14, message: "unable to open database 
+file" })
+At line:1 char:231
++ ... OUDFUSION.DB"; .\..\target\debug\cloudfusion-backend.exe 2>&1 | Out-F ...
++                    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (Error: Database...tabase file" }):String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 

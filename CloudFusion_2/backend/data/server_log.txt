@@ -1,0 +1,7 @@
+﻿.\..\target\debug\cloudfusion-backend.exe : Error: MissingEnvVar("DATABASE_URL")
+At line:1 char:114
++ ... "development"; .\..\target\debug\cloudfusion-backend.exe 2>&1 | Out-F ...
++                    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (Error: MissingEnvVar("DATABASE_URL"):String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 

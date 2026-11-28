@@ -1,0 +1,199 @@
+﻿cargo : warning: unused workspace dependency `anyhow`
+At line:1 char:256
++ ... oudFusion"; cargo check --workspace --message-format short 2>&1 | Out ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (warning: unused...ndency `anyhow`:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+  --> Cargo.toml:39:1
+   |
+39 | anyhow = "1"
+   | ^^^^^^
+   |
+   = note: `cargo::unused_workspace_dependencies` is set to `warn` by default
+help: consider removing the workspace dependency `anyhow`
+warning: unused workspace dependency `axum`
+  --> Cargo.toml:30:1
+   |
+30 | axum = "0.8"
+   | ^^^^
+   |
+help: consider removing the workspace dependency `axum`
+warning: unused workspace dependency `axum-extra`
+  --> Cargo.toml:41:1
+   |
+41 | axum-extra = "0.9"
+   | ^^^^^^^^^^
+   |
+help: consider removing the workspace dependency `axum-extra`
+warning: unused workspace dependency `serde`
+  --> Cargo.toml:31:1
+   |
+31 | serde = { version = "1", features = ["derive"] }
+   | ^^^^^
+   |
+help: consider removing the workspace dependency `serde`
+warning: unused workspace dependency `serde_json`
+  --> Cargo.toml:32:1
+   |
+32 | serde_json = "1"
+   | ^^^^^^^^^^
+   |
+help: consider removing the workspace dependency `serde_json`
+warning: unused workspace dependency `thiserror`
+  --> Cargo.toml:38:1
+   |
+38 | thiserror = "2"
+   | ^^^^^^^^^
+   |
+help: consider removing the workspace dependency `thiserror`
+warning: unused workspace dependency `tokio`
+  --> Cargo.toml:29:1
+   |
+29 | tokio = { version = "1", features = ["full"] }
+   | ^^^^^
+   |
+help: consider removing the workspace dependency `tokio`
+warning: unused workspace dependency `tracing`
+  --> Cargo.toml:33:1
+   |
+33 | tracing = "0.1"
+   | ^^^^^^^
+   |
+help: consider removing the workspace dependency `tracing`
+warning: unused workspace dependency `tracing-subscriber`
+  --> Cargo.toml:34:1
+   |
+34 | tracing-subscriber = "0.3"
+   | ^^^^^^^^^^^^^^^^^^
+   |
+help: consider removing the workspace dependency `tracing-subscriber`
+warning: unused workspace dependency `validator`
+  --> Cargo.toml:40:1
+   |
+40 | validator = { version = "0.19", features = ["derive"] }
+   | ^^^^^^^^^
+   |
+help: consider removing the workspace dependency `validator`
+warning: unused field `version` in `workspace.package`
+  --> Cargo.toml:25:1
+   |
+25 | version = "0.1.0"
+   | ^^^^^^^
+   |
+   = note: `cargo::unused_workspace_package_fields` is set to `warn` by default
+help: consider removing the field `workspace.package.version`
+warning: unused field `edition` in `workspace.package`
+  --> Cargo.toml:26:1
+   |
+26 | edition = "2024"
+   | ^^^^^^^
+   |
+help: consider removing the field `workspace.package.edition`
+warning: workspace (manifest) generated 12 warnings
+    Checking auth v0.1.0 (F:\All Projects\CloudFusion\crates\auth)
+    Checking providers v0.1.0 (F:\All Projects\CloudFusion\crates\providers)
+    Checking rclone-engine v0.1.0 (F:\All Projects\CloudFusion\crates\rclone-engine)
+crates\providers\src\adapter.rs:4:12: error[E0432]: unresolved import `crate::core`: you might be missing crate `core`
+crates\rclone-engine\src\runner.rs:4:12: error[E0432]: unresolved import `crate::core`: you might be missing crate 
+`core`
+crates\providers\src\capabilities.rs:3:12: error[E0432]: unresolved import `crate::providers`: could not find 
+`providers` in the crate root
+crates\auth\src\password.rs:4:12: error[E0432]: unresolved import `crate::core`: you might be missing crate `core`
+crates\auth\src\token.rs:6:12: error[E0432]: unresolved import `crate::core`: you might be missing crate `core`
+crates\providers\src\google_drive.rs:6:12: error[E0432]: unresolved import `crate::providers`: could not find 
+`providers` in the crate root
+crates\providers\src\google_drive.rs:8:12: error[E0433]: cannot find `providers` in the crate root: could not find 
+`providers` in the crate root
+crates\providers\src\google_drive.rs:7:12: error[E0432]: unresolved import `crate::core`: you might be missing crate 
+`core`
+crates\providers\src\onedrive.rs:5:12: error[E0432]: unresolved import `crate::providers`: could not find `providers` 
+in the crate root
+crates\providers\src\onedrive.rs:7:12: error[E0433]: cannot find `providers` in the crate root: could not find 
+`providers` in the crate root
+crates\providers\src\onedrive.rs:6:12: error[E0432]: unresolved import `crate::core`: you might be missing crate `core`
+crates\providers\src\dropbox.rs:5:12: error[E0432]: unresolved import `crate::providers`: could not find `providers` 
+in the crate root
+crates\providers\src\dropbox.rs:7:12: error[E0433]: cannot find `providers` in the crate root: could not find 
+`providers` in the crate root
+crates\providers\src\dropbox.rs:6:12: error[E0432]: unresolved import `crate::core`: you might be missing crate `core`
+crates\providers\src\webdav.rs:5:12: error[E0432]: unresolved import `crate::providers`: could not find `providers` in 
+the crate root
+crates\providers\src\webdav.rs:7:12: error[E0433]: cannot find `providers` in the crate root: could not find 
+`providers` in the crate root
+crates\providers\src\webdav.rs:6:12: error[E0432]: unresolved import `crate::core`: you might be missing crate `core`
+crates\providers\src\lib.rs:11:23: error[E0603]: unresolved item import `ProviderCapabilities` is private: private 
+unresolved item import
+crates\providers\src\google_drive.rs:79:26: error[E0433]: cannot find module or crate `rclone_entry` in this scope: 
+use of unresolved module or unlinked crate `rclone_entry`
+crates\providers\src\google_drive.rs:113:26: error[E0433]: cannot find module or crate `rclone_entry` in this scope: 
+use of unresolved module or unlinked crate `rclone_entry`
+crates\providers\src\google_drive.rs:119:63: error[E0433]: cannot find module or crate `rclone_entry` in this scope: 
+use of unresolved module or unlinked crate `rclone_entry`
+crates\providers\src\google_drive.rs:151:42: error[E0433]: cannot find module or crate `rclone_entry` in this scope: 
+use of unresolved module or unlinked crate `rclone_entry`
+crates\providers\src\onedrive.rs:74:26: error[E0433]: cannot find module or crate `rclone_entry` in this scope: use of 
+unresolved module or unlinked crate `rclone_entry`
+crates\providers\src\onedrive.rs:79:63: error[E0433]: cannot find module or crate `rclone_entry` in this scope: use of 
+unresolved module or unlinked crate `rclone_entry`
+crates\providers\src\onedrive.rs:109:42: error[E0433]: cannot find module or crate `rclone_entry` in this scope: use 
+of unresolved module or unlinked crate `rclone_entry`
+crates\providers\src\dropbox.rs:73:26: error[E0433]: cannot find module or crate `rclone_entry` in this scope: use of 
+unresolved module or unlinked crate `rclone_entry`
+crates\providers\src\dropbox.rs:78:63: error[E0433]: cannot find module or crate `rclone_entry` in this scope: use of 
+unresolved module or unlinked crate `rclone_entry`
+crates\providers\src\dropbox.rs:108:42: error[E0433]: cannot find module or crate `rclone_entry` in this scope: use of 
+unresolved module or unlinked crate `rclone_entry`
+crates\providers\src\webdav.rs:73:26: error[E0433]: cannot find module or crate `rclone_entry` in this scope: use of 
+unresolved module or unlinked crate `rclone_entry`
+crates\providers\src\webdav.rs:78:63: error[E0433]: cannot find module or crate `rclone_entry` in this scope: use of 
+unresolved module or unlinked crate `rclone_entry`
+crates\providers\src\webdav.rs:108:42: error[E0433]: cannot find module or crate `rclone_entry` in this scope: use of 
+unresolved module or unlinked crate `rclone_entry`
+error: could not compile `providers` (lib) due to 28 previous errors
+warning: build failed, waiting for other jobs to finish...
+error: could not compile `rclone-engine` (lib) due to 1 previous error
+error: could not compile `auth` (lib) due to 2 previous errors
+warning: unused dependency `core`
+ --> crates\auth\Cargo.toml:7:1
+  |
+7 | core = { path = "../core" }
+  | ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  |
+  = note: `cargo::unused_dependencies` is set to `warn` by default
+help: consider removing the dependency on `core`
+warning: `auth` (manifest) generated 1 warning
+warning: unused dependency `chrono`
+  --> crates\core\Cargo.toml:10:1
+   |
+10 | chrono = { version = "0.4", features = ["serde"] }
+   | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+   |
+   = note: `cargo::unused_dependencies` is set to `warn` by default
+help: consider removing the dependency on `chrono`
+warning: `core` (manifest) generated 1 warning
+warning: unused dependency `core`
+ --> crates\providers\Cargo.toml:7:1
+  |
+7 | core = { path = "../core" }
+  | ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  |
+  = note: `cargo::unused_dependencies` is set to `warn` by default
+help: consider removing the dependency on `core`
+warning: unused dependency `reqwest`
+  --> crates\providers\Cargo.toml:13:1
+   |
+13 | reqwest = { version = "0.12", features = ["json"] }
+   | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+   |
+help: consider removing the dependency on `reqwest`
+warning: `providers` (manifest) generated 2 warnings
+warning: unused dependency `core`
+ --> crates\rclone-engine\Cargo.toml:7:1
+  |
+7 | core = { path = "../core" }
+  | ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  |
+  = note: `cargo::unused_dependencies` is set to `warn` by default
+help: consider removing the dependency on `core`
+warning: `rclone-engine` (manifest) generated 1 warning

@@ -1,0 +1,14 @@
+# Copy to .dev.vars and fill in real values. Never commit .dev.vars.
+# Shared bearer token = full admin access for authorized devices (optional; Cloudflare Access or admin login preferred).
+ACCESS_TOKEN = "replace-with-a-long-random-secret"
+# HMAC key used to sign session cookies issued by POST /api/auth/login and /api/auth/admin/login.
+SESSION_SECRET = "replace-with-another-long-random-secret"
+# Read-only household passwords for clients (comma-separated; either accepted).
+HOUSEHOLD_PASSWORDS = "household-password-1,household-password-2"
+# Administrator credentials for the /admin login (full add/edit/delete access).
+ADMIN_USERNAME = "replace-with-admin-username"
+ADMIN_PASSWORD = "replace-with-admin-password"
+# Optional: restrict Cloudflare Access identities (comma-separated emails). Access identities get full access.
+# CF_ACCESS_ALLOWED_EMAILS = "alice@example.com,bob@example.com,carol@example.com"
+# Optional: allowed browser origin when the frontend is hosted separately (e.g. Cloudflare Pages).
+# CORS_ORIGIN = "https://grocery-tracker.pages.dev"

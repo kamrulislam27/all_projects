@@ -1,0 +1,24 @@
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  "name": "grocery-tracker",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-11-04",
+  "upload_source_maps": true,
+  "assets": {
+    "directory": "../app/dist",
+    "binding": "ASSETS",
+    "not_found_handling": "single-page-application",
+    "run_worker_first": ["/api/*"]
+  },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "grocery-tracker-db",
+      "database_id": "ff7c83fc-0a38-462b-8b82-6b359130958a",
+      "migrations_dir": "migrations"
+    }
+  ],
+  "vars": {
+    "HOUSEHOLD_ID": "household-main"
+  }
+}

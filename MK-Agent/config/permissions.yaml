@@ -1,0 +1,82 @@
+# MK Agent — permission policy (non-secret).
+# Checked in Python by the permission engine, independent of the AI model.
+# Levels follow spec §9. AI output can never approve its own operation.
+
+levels:
+  1: AUTOMATIC          # read-only; no confirmation
+  2: POLICY_CONTROLLED  # allowed when policy permits; audited
+  3: EXPLICIT_APPROVAL  # requires owner approval bound to action+args, TTL, single-use
+
+# Roots the agent may touch by default (owner-authorized areas).
+authorized_roots:
+  - "F:\\All Projects"        # owner project area (excluding protected subprojects, see deny below)
+
+# Never index/read by default — protected locations (spec §6, §16).
+deny_roots:
+  - "C:\\Windows"
+  - "C:\\Program Files"
+  - "C:\\Program Files (x86)"
+  - "C:\\ProgramData"
+  - "C:\\Users\\DFIT\\.ssh"
+  - "C:\\Users\\DFIT\\AppData\\Local\\Microsoft\\Credentials"
+  - "F:\\All Projects\\MK-Agent\\.env"
+  # Existing owner infrastructure — never touch without explicit approval:
+  - "F:\\All Projects\\KVX_AI"
+  - "F:\\All Projects\\MK CLOUD Backup"
+  # Nextcloud / Immich / Docker data are elsewhere and also denied by absolute path
+  # if discovered; extend as found during Phase 2/5.
+
+rules:
+  # LEVEL 1 — AUTOMATIC (allowed actions)
+  - match: {action: "file.list"}
+    permission: 1
+  - match: {action: "file.search"}
+    permission: 1
+  - match: {action: "file.read"}
+    permission: 1
+  - match: {action: "system.monitor"}
+    permission: 1
+  - match: {action: "process.inspect"}
+    permission: 1
+
+  # LEVEL 2 — POLICY CONTROLLED
+  - match: {action: "file.create_dir"}
+    permission: 2
+  - match: {action: "file.create"}
+    permission: 2
+  - match: {action: "file.copy"}
+    permission: 2
+  - match: {action: "file.move"}
+    permission: 2
+  - match: {action: "app.launch"}
+    permission: 2
+  - match: {action: "docker.container.start"}
+    permission: 2
+  - match: {action: "docker.container.stop"}
+    permission: 2
+  - match: {action: "docker.container.restart"}
+    permission: 2
+  - match: {action: "file.send_to_telegram"}
+    permission: 1
+
+  # LEVEL 3 — EXPLICIT APPROVAL (owner confirmation, bound + TTL + single-use)
+  - match: {action: "file.delete"}
+    permission: 3
+  - match: {action: "file.overwrite"}
+    permission: 3
+  - match: {action: "shell.unrestricted"}
+    permission: 3
+  - match: {action: "process.terminate"}
+    permission: 3
+  - match: {action: "system.config_change"}
+    permission: 3
+  - match: {action: "security.change"}
+    permission: 3
+  - match: {action: "sensitive.access"}
+    permission: 3
+
+approvals:
+  ttl_seconds: 120
+  single_use: true
+  bind_to: [action, args_hash]
+  audit: true

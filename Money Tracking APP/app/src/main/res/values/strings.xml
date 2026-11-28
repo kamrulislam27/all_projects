@@ -1,0 +1,7 @@
+<resources>
+    <string name="app_name">Money Tracker</string>
+    <string name="nav_dashboard">Dashboard</string>
+    <string name="nav_transactions">Transactions</string>
+    <string name="nav_categories">Categories</string>
+    <string name="nav_charts">Charts</string>
+</resources>

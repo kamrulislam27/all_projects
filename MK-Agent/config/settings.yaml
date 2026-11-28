@@ -1,0 +1,46 @@
+# MK Agent — non-secret application configuration.
+# Secrets live only in .env.
+
+project:
+  name: mk-agent
+  root: "F:\\All Projects\\MK-Agent"
+
+storage:
+  # All paths must stay on F:. scripts/verify_storage.ps1 enforces this.
+  root: "F:\\All Projects\\MK-Agent\\data"
+  db_dir: "F:\\All Projects\\MK-Agent\\data\\db"
+  log_dir: "F:\\All Projects\\MK-Agent\\data\\logs"
+  tmp_dir: "F:\\All Projects\\MK-Agent\\data\\tmp"
+  downloads_dir: "F:\\All Projects\\MK-Agent\\data\\downloads"
+  cache_dir: "F:\\All Projects\\MK-Agent\\data\\cache"
+  sqlite_filename: "mkagent.sqlite3"
+  max_temp_age_hours: 24
+
+telegram:
+  allow_groups: false
+  max_download_bytes: 41943040      # 40 MiB (Telegram bot limit ~50 MB)
+  max_upload_bytes: 41943040
+  progress_edit_interval_seconds: 2
+
+omniroute:
+  base_url: "http://127.0.0.1:20128/v1"   # overridden by OMNIROUTE_BASE_URL
+  model: "auto/fast"                       # overridden by OMNIROUTE_MODEL
+  timeout_seconds: 120
+  connect_timeout_seconds: 10
+  max_retries: 2
+  retry_backoff_seconds: 1.5
+
+orchestration:
+  max_tool_calls_per_task: 25
+  max_task_seconds: 600
+  max_model_iterations: 12
+  max_response_chars: 3500
+
+logging:
+  level: "INFO"                            # overridden by AGENT_LOG_LEVEL
+  max_bytes: 5242880
+  backup_count: 5
+
+permissions:
+  config_file: "F:\\All Projects\\MK-Agent\\config\\permissions.yaml"
+  approval_ttl_seconds: 120

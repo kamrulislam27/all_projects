@@ -1,0 +1,44 @@
+# Dependencies
+node_modules/
+target/
+vendor/
+
+# Environment files (never commit secrets)
+.env
+.env.local
+*.env.*
+!.env.example
+
+# Database files
+*.db
+*.sqlite
+*.sqlite3
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*.sublime-*
+
+# OS generated files
+.DS_Store
+Thumbs.db
+
+# Build outputs
+frontend/dist/
+frontend/build/
+frontend/node_modules/
+backend/target/
+
+# Coverage reports
+coverage/
+tarpaulin-report.html
+
+# Logs
+*.log
+logs/
+
+# Temporary files
+*.tmp
+temp/
