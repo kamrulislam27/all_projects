@@ -24,7 +24,7 @@ export const AboutSection = () => {
               Passionate about <span className="text-gradient-primary">Digital Excellence</span>
             </h2>
             <p className="text-lg text-muted-foreground leading-relaxed">
-              I am Kamrul,a seasoned Full-Stack Developer and UI/UX Designer with over 10 years of experience 
+              I am a seasoned Full-Stack Developer and UI/UX Designer with over 10 years of experience 
               delivering high-quality software solutions for global enterprises and startups. My career 
               blends deep technical expertise with leadership skills, enabling me to design, build, and 
               lead innovative digital products from concept to launch.
