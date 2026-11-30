@@ -1,8 +1,0 @@
-/target/
-/Cargo.lock
-/tests/windows-link/Cargo.lock
-/.idea/
-/*.code-workspace
-/screenshot.png
-**/.DS_Store
-/.vscode/
