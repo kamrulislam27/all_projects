@@ -1,6 +1,6 @@
 //! Main entry point - CloudFusion backend API server (minimal working version)
 
-use axum::{Router, routing::get};
+use axum::{Router, routing::{get, post}};
 use std::sync::Arc;
 use tracing_subscriber;
 
@@ -36,8 +36,16 @@ async fn main() -> Result<(), Box<dyn std::error::Error + Send + Sync>> {
         token_manager: None,
     });
 
-    // Build router with health endpoint only (OAuth routes temporarily disabled)
+    // Build complete router with all endpoints
+    let users_routes = Router::new()
+        .route("/register", post(routes::users::register))
+        .route("/login", post(routes::users::login));
+    
+    let workspaces_routes = routes::workspaces::get_workspace_router();
+    
     let app = Router::new()
+        .nest("/api/v1/users", users_routes)
+        .nest("/api/v1/workspaces", workspaces_routes)
         .route("/api/v1/health", get(routes::health::health_check))
         .with_state(app_state);
 

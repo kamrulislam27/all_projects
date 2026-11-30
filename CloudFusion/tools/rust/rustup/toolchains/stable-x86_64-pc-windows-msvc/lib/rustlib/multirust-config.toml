@@ -1,6 +1,11 @@
 config_version = "1"
 
 [[components]]
+pkg = "rust-src"
+target = "*"
+is_extension = true
+
+[[components]]
 pkg = "rustfmt-preview"
 target = "x86_64-pc-windows-msvc"
 is_extension = true

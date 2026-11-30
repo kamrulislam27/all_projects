@@ -3,3 +3,4 @@ clippy-preview-x86_64-pc-windows-msvc
 cargo-x86_64-pc-windows-msvc
 rust-std-x86_64-pc-windows-msvc
 rustc-x86_64-pc-windows-msvc
+rust-src
