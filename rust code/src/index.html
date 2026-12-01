@@ -1,0 +1,255 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rust Calculator</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .calculator {
+            background: linear-gradient(145deg, #2d2d2d, #3a3a3a);
+            border-radius: 20px;
+            padding: 25px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5), 
+                        0 0 0 1px rgba(255, 255, 255, 0.1);
+        }
+
+        .title {
+            text-align: center;
+            color: #4ecdc4;
+            font-size: 24px;
+            margin-bottom: 20px;
+            font-weight: 600;
+        }
+
+        .display-container {
+            background: #1a1a1a;
+            border-radius: 12px;
+            padding: 15px;
+            margin-bottom: 20px;
+            box-shadow: inset 0 2px 5px rgba(0, 0, 0, 0.5);
+        }
+
+        .expression {
+            color: #888;
+            font-size: 16px;
+            min-height: 24px;
+            text-align: right;
+            word-wrap: break-word;
+            margin-bottom: 5px;
+        }
+
+        .display {
+            color: #fff;
+            font-size: 36px;
+            font-weight: bold;
+            text-align: right;
+            min-height: 50px;
+            word-wrap: break-word;
+        }
+
+        .buttons {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 10px;
+        }
+
+        button {
+            padding: 20px;
+            font-size: 24px;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            font-weight: bold;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.3);
+        }
+
+        button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 12px rgba(0, 0, 0, 0.4);
+        }
+
+        button:active {
+            transform: translateY(0);
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+        }
+
+        .btn-digit {
+            background: linear-gradient(145deg, #4a4a4a, #5a5a5a);
+            color: #fff;
+        }
+
+        .btn-op {
+            background: linear-gradient(145deg, #2d3436, #384042);
+            color: #4ecdc4;
+        }
+
+        .btn-clear {
+            background: linear-gradient(145deg, #c0392b, #d65846);
+            color: #fff;
+        }
+
+        .btn-equal {
+            background: linear-gradient(145deg, #27ae60, #34d399);
+            color: #fff;
+        }
+
+        .btn-back {
+            background: linear-gradient(145deg, #e67e22, #f39c12);
+            color: #fff;
+        }
+
+        .btn-dot {
+            background: linear-gradient(145deg, #636e72, #747d8c);
+            color: #fff;
+        }
+    </style>
+</head>
+<body>
+    <div class="calculator">
+        <div class="title">🧮 Rust Calculator</div>
+        <div class="display-container">
+            <div id="expression" class="expression"></div>
+            <div id="display" class="display">0</div>
+        </div>
+        <div class="buttons">
+            <button class="btn-clear" onclick="clear()">C</button>
+            <button class="btn-back" onclick="backspace()">←</button>
+            <button class="btn-op" onclick="appendOp('/')">÷</button>
+            <button class="btn-op" onclick="appendOp('*')">×</button>
+            
+            <button class="btn-digit" onclick="appendDigit('7')">7</button>
+            <button class="btn-digit" onclick="appendDigit('8')">8</button>
+            <button class="btn-digit" onclick="appendDigit('9')">9</button>
+            <button class="btn-op" onclick="appendOp('-')">−</button>
+            
+            <button class="btn-digit" onclick="appendDigit('4')">4</button>
+            <button class="btn-digit" onclick="appendDigit('5')">5</button>
+            <button class="btn-digit" onclick="appendDigit('6')">6</button>
+            <button class="btn-op" onclick="appendOp('+')">+</button>
+            
+            <button class="btn-dot" onclick="appendDigit('.')">.</button>
+            <button class="btn-digit" onclick="appendDigit('0')">0</button>
+            <button class="btn-equal" style="grid-column: span 2;" onclick="evaluate()">=</button>
+        </div>
+    </div>
+
+    <script>
+        function updateDisplay(expression, display) {
+            document.getElementById('expression').textContent = expression || '';
+            document.getElementById('display').textContent = display;
+        }
+
+        async function appendDigit(digit) {
+            try {
+                const response = await window.__TAURI__.core.invoke(
+                    'append_digit', 
+                    {"digit": digit}
+                );
+                if (response && response.display !== undefined) {
+                    updateDisplay(response.expression, response.display);
+                }
+            } catch (error) {
+                console.error('Error:', error);
+            }
+        }
+
+        async function appendOperator(op) {
+            try {
+                const response = await window.__TAURI__.core.invoke(
+                    'append_operator', 
+                    {"op": op}
+                );
+                if (response && response.expression !== undefined) {
+                    updateDisplay(response.expression, response.display);
+                }
+            } catch (error) {
+                console.error('Error:', error);
+            }
+        }
+
+        async function backspace() {
+            try {
+                const response = await window.__TAURI__.core.invoke(
+                    'backspace'
+                );
+                if (response && response.display !== undefined) {
+                    updateDisplay(response.expression, response.display);
+                }
+            } catch (error) {
+                console.error('Error:', error);
+            }
+        }
+
+        async function clear() {
+            try {
+                const response = await window.__TAURI__.core.invoke(
+                    'clear_calc'
+                );
+                if (response && response.display !== undefined) {
+                    updateDisplay(response.expression, response.display);
+                }
+            } catch (error) {
+                console.error('Error:', error);
+            }
+        }
+
+        async function evaluate() {
+            try {
+                const expression = document.getElementById('expression').textContent;
+                const response = await window.__TAURI__.core.invoke(
+                    'evaluate_expression', 
+                    {"expression": expression}
+                );
+                if (response && !response.success) {
+                    updateDisplay('', response.message);
+                } else if (response && response.success) {
+                    document.getElementById('display').textContent = response.result?.toString() || '';
+                    await appendDigit((response.result || '').toString()[0]);
+                    updateDisplay(response.expression, response.display);
+                }
+            } catch (error) {
+                console.error('Error:', error);
+            }
+        }
+
+        // Keyboard support
+        document.addEventListener('keydown', async (e) => {
+            const key = e.key;
+            
+            if (key >= '0' && key <= '9') {
+                await appendDigit(key);
+            } else if (key === '.') {
+                await appendDigit('.');
+            } else if (['+', '-', '*', '/'].includes(key)) {
+                await appendOperator(key);
+            } else if (key === 'Enter' || key === '=') {
+                e.preventDefault();
+                await evaluate();
+            } else if (key === 'Backspace') {
+                await backspace();
+            } else if (key === 'Escape' || key.toLowerCase() === 'c') {
+                await clear();
+            }
+        });
+
+        updateDisplay('', '0');
+    </script>
+</body>
+</html>

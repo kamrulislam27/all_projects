@@ -1,0 +1,13 @@
+[package]
+name = "calculator"
+version = "0.1.0"
+description = "A GUI Calculator built with Rust and Tauri"
+authors = ["You"]
+edition = "2021"
+
+[profile.release]
+panic = "abort"
+codegen-units = 1
+lto = true
+opt-level = "s"
+strip = true

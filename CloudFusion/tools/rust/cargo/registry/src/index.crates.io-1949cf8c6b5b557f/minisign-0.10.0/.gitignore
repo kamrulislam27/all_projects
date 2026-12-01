@@ -1,0 +1,9 @@
+/target/
+**/*.rs.bk
+*.key
+*.pub
+*.rsign
+*.minisig
+Cargo.lock
+testfile.txt
+.swival

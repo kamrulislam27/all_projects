@@ -1,0 +1,6 @@
+{
+  "git": {
+    "sha1": "836fe9d51c11981162461216f37a067fc14441a7"
+  },
+  "path_in_vcs": "crates/oxc_ast"
+}
