@@ -1,3 +1,4 @@
+// Rust Calculator backend: stateful Tauri commands for the UI keypad.
 use serde::Serialize;
 use std::sync::Mutex;
 use tauri::State;
