@@ -11,6 +11,7 @@ pub struct CalcView {
 struct CalcState {
     display: String,
     tokens: Vec<String>,
+    expression: String,
     entering: bool,
     error: bool,
 }
@@ -20,6 +21,7 @@ impl Default for CalcState {
         Self {
             display: "0".to_string(),
             tokens: Vec::new(),
+            expression: String::new(),
             entering: false,
             error: false,
         }
@@ -67,7 +69,11 @@ impl CalcState {
     fn view(&self) -> CalcView {
         CalcView {
             display: self.display.clone(),
-            expression: self.expression_text(),
+            expression: if self.expression.is_empty() {
+                self.expression_text()
+            } else {
+                self.expression.clone()
+            },
         }
     }
 
@@ -197,6 +203,7 @@ fn append_digit(digit: String, state: State<'_, Calculator>) -> CalcResult {
     }
     if !calc.entering {
         calc.display = ch.to_string();
+        calc.expression.clear();
         calc.entering = true;
     } else if calc.display == "0" {
         calc.display = ch.to_string();
@@ -216,6 +223,7 @@ fn append_dot(state: State<'_, Calculator>) -> CalcResult {
     }
     if !calc.entering {
         calc.display = "0.".to_string();
+        calc.expression.clear();
         calc.entering = true;
     } else if !calc.display.contains('.') {
         calc.display.push('.');
@@ -284,6 +292,7 @@ fn append_operator(op: String, state: State<'_, Calculator>) -> CalcResult {
     let Some(op) = CalcState::normalize_operator(&op) else {
         return Ok(calc.view());
     };
+    calc.expression.clear();
 
     if calc.entering {
         let value = calc.display.trim_end_matches('.').to_string();
@@ -298,7 +307,8 @@ fn append_operator(op: String, state: State<'_, Calculator>) -> CalcResult {
             calc.tokens.push(op.to_string());
         }
     } else {
-        calc.tokens.push(calc.display.clone());
+        let shown = calc.display.clone();
+        calc.tokens.push(shown);
         calc.tokens.push(op.to_string());
     }
     Ok(calc.view())
