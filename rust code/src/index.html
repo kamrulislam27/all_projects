@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -19,13 +18,16 @@
             display: flex;
             justify-content: center;
             align-items: center;
+            user-select: none;
         }
 
         .calculator {
             background: linear-gradient(145deg, #2d2d2d, #3a3a3a);
             border-radius: 20px;
             padding: 25px;
-            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5), 
+            width: 100%;
+            max-width: 400px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5),
                         0 0 0 1px rgba(255, 255, 255, 0.1);
         }
 
@@ -61,6 +63,7 @@
             text-align: right;
             min-height: 50px;
             word-wrap: break-word;
+            overflow-wrap: anywhere;
         }
 
         .buttons {
@@ -70,8 +73,8 @@
         }
 
         button {
-            padding: 20px;
-            font-size: 24px;
+            padding: 18px 10px;
+            font-size: 22px;
             border: none;
             border-radius: 10px;
             cursor: pointer;
@@ -129,24 +132,29 @@
             <div id="display" class="display">0</div>
         </div>
         <div class="buttons">
-            <button class="btn-clear" onclick="clear()">C</button>
-            <button class="btn-back" onclick="backspace()">←</button>
-            <button class="btn-op" onclick="appendOp('/')">÷</button>
-            <button class="btn-op" onclick="appendOp('*')">×</button>
-            
+            <button class="btn-clear" onclick="clearCalc()">C</button>
+            <button class="btn-back" onclick="backspace()">⌫</button>
+            <button class="btn-op" onclick="toggleSign()">±</button>
+            <button class="btn-op" onclick="percent()">%</button>
+
             <button class="btn-digit" onclick="appendDigit('7')">7</button>
             <button class="btn-digit" onclick="appendDigit('8')">8</button>
             <button class="btn-digit" onclick="appendDigit('9')">9</button>
-            <button class="btn-op" onclick="appendOp('-')">−</button>
-            
+            <button class="btn-op" onclick="appendOperator('/')">÷</button>
+
             <button class="btn-digit" onclick="appendDigit('4')">4</button>
             <button class="btn-digit" onclick="appendDigit('5')">5</button>
             <button class="btn-digit" onclick="appendDigit('6')">6</button>
-            <button class="btn-op" onclick="appendOp('+')">+</button>
-            
-            <button class="btn-dot" onclick="appendDigit('.')">.</button>
+            <button class="btn-op" onclick="appendOperator('*')">×</button>
+
+            <button class="btn-digit" onclick="appendDigit('1')">1</button>
+            <button class="btn-digit" onclick="appendDigit('2')">2</button>
+            <button class="btn-digit" onclick="appendDigit('3')">3</button>
+            <button class="btn-op" onclick="appendOperator('-')">−</button>
+
+            <button class="btn-dot" onclick="appendDot()">.</button>
             <button class="btn-digit" onclick="appendDigit('0')">0</button>
-            <button class="btn-equal" style="grid-column: span 2;" onclick="evaluate()">=</button>
+            <button class="btn-equal" style="grid-column: span 2;" onclick="calculate()">=</button>
         </div>
     </div>
 
@@ -156,12 +164,9 @@
             document.getElementById('display').textContent = display;
         }
 
-        async function appendDigit(digit) {
+        async function invokeCommand(command, args) {
             try {
-                const response = await window.__TAURI__.core.invoke(
-                    'append_digit', 
-                    {"digit": digit}
-                );
+                const response = await window.__TAURI__.core.invoke(command, args || {});
                 if (response && response.display !== undefined) {
                     updateDisplay(response.expression, response.display);
                 }
@@ -170,82 +175,63 @@
             }
         }
 
-        async function appendOperator(op) {
-            try {
-                const response = await window.__TAURI__.core.invoke(
-                    'append_operator', 
-                    {"op": op}
-                );
-                if (response && response.expression !== undefined) {
-                    updateDisplay(response.expression, response.display);
-                }
-            } catch (error) {
-                console.error('Error:', error);
-            }
+        function appendDigit(digit) {
+            return invokeCommand('append_digit', { digit });
         }
 
-        async function backspace() {
-            try {
-                const response = await window.__TAURI__.core.invoke(
-                    'backspace'
-                );
-                if (response && response.display !== undefined) {
-                    updateDisplay(response.expression, response.display);
-                }
-            } catch (error) {
-                console.error('Error:', error);
-            }
+        function appendDot() {
+            return invokeCommand('append_dot');
         }
 
-        async function clear() {
-            try {
-                const response = await window.__TAURI__.core.invoke(
-                    'clear_calc'
-                );
-                if (response && response.display !== undefined) {
-                    updateDisplay(response.expression, response.display);
-                }
-            } catch (error) {
-                console.error('Error:', error);
-            }
+        function appendOperator(op) {
+            return invokeCommand('append_operator', { op });
         }
 
-        async function evaluate() {
-            try {
-                const expression = document.getElementById('expression').textContent;
-                const response = await window.__TAURI__.core.invoke(
-                    'evaluate_expression', 
-                    {"expression": expression}
-                );
-                if (response && !response.success) {
-                    updateDisplay('', response.message);
-                } else if (response && response.success) {
-                    document.getElementById('display').textContent = response.result?.toString() || '';
-                    await appendDigit((response.result || '').toString()[0]);
-                    updateDisplay(response.expression, response.display);
-                }
-            } catch (error) {
-                console.error('Error:', error);
-            }
+        function toggleSign() {
+            return invokeCommand('toggle_sign');
         }
 
-        // Keyboard support
-        document.addEventListener('keydown', async (e) => {
+        function percent() {
+            return invokeCommand('percent');
+        }
+
+        function backspace() {
+            return invokeCommand('backspace');
+        }
+
+        function clearCalc() {
+            return invokeCommand('clear_calc');
+        }
+
+        function calculate() {
+            return invokeCommand('calculate');
+        }
+
+        document.addEventListener('keydown', (e) => {
+            if (e.ctrlKey || e.metaKey || e.altKey) return;
             const key = e.key;
-            
+
             if (key >= '0' && key <= '9') {
-                await appendDigit(key);
+                e.preventDefault();
+                appendDigit(key);
             } else if (key === '.') {
-                await appendDigit('.');
+                e.preventDefault();
+                appendDot();
             } else if (['+', '-', '*', '/'].includes(key)) {
-                await appendOperator(key);
+                e.preventDefault();
+                appendOperator(key);
+            } else if (key === '%') {
+                e.preventDefault();
+                percent();
             } else if (key === 'Enter' || key === '=') {
                 e.preventDefault();
-                await evaluate();
+                calculate();
             } else if (key === 'Backspace') {
-                await backspace();
-            } else if (key === 'Escape' || key.toLowerCase() === 'c') {
-                await clear();
+                e.preventDefault();
+                backspace();
+            } else if (key === 'Escape' || key === 'Delete' || key.toLowerCase() === 'c') {
+                e.preventDefault();
+                clearCalc();
             }
         });
 
