@@ -14,6 +14,8 @@ struct CalcState {
     expression: String,
     entering: bool,
     error: bool,
+    last_operator: Option<String>,
+    last_operand: Option<String>,
 }
 
 impl Default for CalcState {
@@ -24,6 +26,8 @@ impl Default for CalcState {
             expression: String::new(),
             entering: false,
             error: false,
+            last_operator: None,
+            last_operand: None,
         }
     }
 }
@@ -52,8 +56,8 @@ impl CalcState {
         }
     }
 
-    fn expression_text(&self) -> String {
-        self.tokens
+    fn tokens_text(tokens: &[String]) -> String {
+        tokens
             .iter()
             .map(|t| {
                 if Self::is_operator(t) {
@@ -64,6 +68,10 @@ impl CalcState {
             })
             .collect::<Vec<_>>()
             .join(" ")
+    }
+
+    fn expression_text(&self) -> String {
+        Self::tokens_text(&self.tokens)
     }
 
     fn view(&self) -> CalcView {
@@ -79,6 +87,21 @@ impl CalcState {
 
     fn reset(&mut self) {
         *self = Self::default();
+    }
+
+    fn current_value(&self) -> Option<f64> {
+        let raw = self.display.trim_end_matches('.').to_string();
+        raw.parse::<f64>().ok().filter(|v| v.is_finite())
+    }
+
+    fn enter_error(&mut self, history: Option<String>) {
+        self.display = "Error".to_string();
+        self.tokens.clear();
+        self.entering = false;
+        self.error = true;
+        self.last_operator = None;
+        self.last_operand = None;
+        self.expression = history.unwrap_or_default();
     }
 }
 
@@ -132,7 +155,7 @@ fn apply_operator(values: &mut Vec<f64>, op: char) -> Result<(), String> {
 }
 
 fn evaluate(tokens: &[String]) -> Result<f64, String> {
-    if tokens.len() % 2 == 0 || tokens.is_empty() {
+    if tokens.is_empty() || tokens.len() % 2 == 0 {
         return Err("Incomplete expression".to_string());
     }
 
@@ -174,6 +197,15 @@ fn evaluate(tokens: &[String]) -> Result<f64, String> {
     values.pop().ok_or_else(|| "Empty expression".to_string())
 }
 
+fn push_operand(tokens: &mut Vec<String>, display: &str) {
+    let value = display.trim_end_matches('.').to_string();
+    tokens.push(if value.is_empty() || value == "-" {
+        "0".to_string()
+    } else {
+        value
+    });
+}
+
 pub struct Calculator(Mutex<CalcState>);
 
 type CalcResult = Result<CalcView, String>;
@@ -204,6 +236,8 @@ fn append_digit(digit: String, state: State<'_, Calculator>) -> CalcResult {
     if !calc.entering {
         calc.display = ch.to_string();
         calc.expression.clear();
+        calc.last_operator = None;
+        calc.last_operand = None;
         calc.entering = true;
     } else if calc.display == "0" {
         calc.display = ch.to_string();
@@ -224,6 +258,8 @@ fn append_dot(state: State<'_, Calculator>) -> CalcResult {
     if !calc.entering {
         calc.display = "0.".to_string();
         calc.expression.clear();
+        calc.last_operator = None;
+        calc.last_operand = None;
         calc.entering = true;
     } else if !calc.display.contains('.') {
         calc.display.push('.');
@@ -252,17 +288,30 @@ fn percent(state: State<'_, Calculator>) -> CalcResult {
     if calc.error {
         calc.reset();
     }
-    let raw = calc.display.trim_end_matches('.').to_string();
-    match raw.parse::<f64>() {
-        Ok(value) => {
-            calc.display = format_number(value / 100.0);
-            calc.entering = true;
+    let Some(value) = calc.current_value() else {
+        calc.display = "0".to_string();
+        calc.entering = true;
+        return Ok(calc.view());
+    };
+
+    let converted = match calc.tokens.last().map(String::as_str) {
+        Some("+" | "-") => {
+            let base_tokens = &calc.tokens[..calc.tokens.len() - 1];
+            let base = if base_tokens.is_empty() {
+                0.0
+            } else {
+                evaluate(base_tokens).unwrap_or(0.0)
+            };
+            base * value / 100.0
         }
-        Err(_) => {
-            calc.display = "0".to_string();
-            calc.entering = true;
-        }
-    }
+        _ => value / 100.0,
+    };
+
+    calc.display = format_number(converted);
+    calc.entering = true;
+    calc.expression.clear();
+    calc.last_operator = None;
+    calc.last_operand = None;
     Ok(calc.view())
 }
 
@@ -292,24 +341,39 @@ fn append_operator(op: String, state: State<'_, Calculator>) -> CalcResult {
     let Some(op) = CalcState::normalize_operator(&op) else {
         return Ok(calc.view());
     };
-    calc.expression.clear();
 
     if calc.entering {
-        let value = calc.display.trim_end_matches('.').to_string();
-        calc.tokens
-            .push(if value.is_empty() || value == "-" { "0".to_string() } else { value });
+        let shown = calc.display.clone();
+        push_operand(&mut calc.tokens, &shown);
         calc.entering = false;
+
+        if calc.tokens.len() >= 3 {
+            match evaluate(&calc.tokens) {
+                Ok(value) => calc.display = format_number(value),
+                Err(_) => {
+                    let history = format!("{} =", CalcState::tokens_text(&calc.tokens));
+                    calc.enter_error(Some(history));
+                    return Ok(calc.view());
+                }
+            }
+        }
         calc.tokens.push(op.to_string());
-    } else if let Some(last) = calc.tokens.last_mut() {
-        if CalcState::is_operator(last) {
-            *last = op.to_string();
-        } else {
-            calc.tokens.push(op.to_string());
+    } else if calc.tokens.last().map(|t| CalcState::is_operator(t)).unwrap_or(false) {
+        let len = calc.tokens.len();
+        calc.tokens[len - 1] = op.to_string();
+        if len > 1 {
+            if let Ok(value) = evaluate(&calc.tokens[..len - 1]) {
+                calc.display = format_number(value);
+            }
         }
     } else {
         let shown = calc.display.clone();
         calc.tokens.push(shown);
         calc.tokens.push(op.to_string());
+        calc.entering = false;
+        calc.expression.clear();
+        calc.last_operator = None;
+        calc.last_operand = None;
     }
     Ok(calc.view())
 }
@@ -323,42 +387,45 @@ fn calculate(state: State<'_, Calculator>) -> CalcResult {
     }
 
     if calc.entering {
-        let value = calc.display.trim_end_matches('.').to_string();
-        calc.tokens
-            .push(if value.is_empty() || value == "-" { "0".to_string() } else { value });
+        let shown = calc.display.clone();
+        push_operand(&mut calc.tokens, &shown);
         calc.entering = false;
-    } else if matches!(calc.tokens.last().map(String::as_str), Some("+") | Some("-") | Some("*") | Some("/")) {
-        calc.tokens.pop();
+    } else if calc.tokens.last().map(|t| CalcState::is_operator(t)).unwrap_or(false) {
+        let shown = calc.display.clone();
+        calc.tokens.push(shown);
+    } else if calc.tokens.is_empty() {
+        if let (Some(op), Some(operand)) = (calc.last_operator.clone(), calc.last_operand.clone()) {
+            let shown = calc.display.clone();
+            calc.tokens = vec![shown, op, operand];
+        } else {
+            return Ok(calc.view());
+        }
     }
 
     if calc.tokens.is_empty() {
         return Ok(calc.view());
     }
 
-    let history = calc.expression_text();
+    let history = format!("{} =", CalcState::tokens_text(&calc.tokens));
+    if calc.tokens.len() >= 3 {
+        calc.last_operator = Some(calc.tokens[calc.tokens.len() - 2].clone());
+        calc.last_operand = Some(calc.tokens[calc.tokens.len() - 1].clone());
+    }
+
     match evaluate(&calc.tokens) {
         Ok(value) => {
             calc.display = format_number(value);
-            calc.expression = format!("{} =", history);
+            calc.expression = history;
             calc.tokens.clear();
             calc.entering = false;
             calc.error = false;
-            Ok(CalcView {
-                display: calc.display.clone(),
-                expression: calc.expression.clone(),
-            })
         }
         Err(_) => {
-            calc.display = "Error".to_string();
-            calc.tokens.clear();
-            calc.entering = false;
-            calc.error = true;
-            Ok(CalcView {
-                display: calc.display.clone(),
-                expression: format!("{} =", history),
-            })
+            calc.enter_error(Some(history));
         }
     }
+
+    Ok(calc.view())
 }
 
 #[cfg_attr(mobile, tauri::mobile_entry_point)]
